@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hawasly Code | Blog y Portafolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        brandDark: '#212124',
+        brandLight: '#28282B',
+        brandGreen: '#22c55e'
+      },
+      animation: {
+        'tilt': 'tilt 10s infinite linear',
+      },
+      keyframes: {
+        tilt: {
+          '0%, 50%, 100%': { transform: 'rotate(0deg)' },
+          '25%': { transform: 'rotate(1deg)' },
+          '75%': { transform: 'rotate(-1deg)' },
+        },
+      },
+    }
+  }
+}
+  </script>
+</head>
+
+<body class="bg-brandDark text-gray-200 antialiased">
+  <!-- Navbar -->
+  <nav id="navbar" class="fixed top-0 w-full z-[100] bg-brandDark/80 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+    <div class="max-w-screen-2xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <i class="fa-solid fa-code text-brandGreen"></i>
+        <div class="flex items-baseline">
+          <span class="font-semibold text-white tracking-tight">Hawasly</span>
+          <span class="ml-1 text-gray-500 font-medium">Code</span>
+        </div>
+      </div>
+
+      <div class="hidden md:flex space-x-6 text-[13px] font-medium text-gray-400">
+        <a href="#blog" class="hover:text-white transition">Blog</a>
+        <a href="#proyectos" class="hover:text-white transition">Proyectos</a>
+        <a href="#footer" class="hover:text-white transition">Contacto</a>
+      </div>
+
+      <div class="flex items-center space-x-4">
+        <a href="docs/hawaslycv.pdf" download="CV_Johan_Mendez_Hawasly.pdf" class="p-1 hover:bg-white/10 rounded-full transition" aria-label="Descargar CV">
+          <i class="fa-solid fa-circle-plus text-gray-400 hover:text-brandGreen transition-colors"></i>
+        </a>
+
+        <div id="nav-avatar" class="w-8 h-8 rounded-full bg-gradient-to-tr from-brandGreen to-emerald-400 border border-white/10 flex items-center justify-center overflow-hidden cursor-pointer shadow-lg">
+          <span class="text-[10px] font-bold text-brandDark uppercase">JD</span>
+        </div>
+
+        <button id="mobile-menu-btn" class="md:hidden p-1 hover:bg-white/10 rounded-lg">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Móvil -->
+    <div id="mobile-menu" class="hidden md:hidden bg-brandLight border-b border-white/5 px-4 py-6 space-y-4">
+      <a href="#" class="block text-lg font-medium border-b border-white/5 pb-2 text-white">Blog</a>
+      <a href="#proyectos" class="block text-lg font-medium border-b border-white/5 pb-2 text-white">Proyectos</a>
+      <a href="#footer" class="block text-lg font-medium pb-2 text-white">Contacto</a>
+    </div>
+  </nav>
+
+  <main class="mt-20 px-4">
+    <section class="max-w-4xl mx-auto text-center py-20">
+      <!-- Contenedor de Foto Principal con Efecto Avanzado -->
+<div id="hero-avatar" class="relative mb-12 flex justify-center">
+    <!-- Capas de resplandor animado de fondo (Glow Effect) -->
+    <div class="absolute inset-0 max-w-[280px] mx-auto bg-gradient-to-r from-brandGreen/40 to-emerald-500/40 blur-[50px] rounded-full animate-pulse"></div>
+    
+    <!-- Contenedor de la imagen con borde degradado -->
+    <div class="relative group">
+        <div class="absolute -inset-1 bg-gradient-to-r from-brandGreen to-emerald-400 rounded-full opacity-75 group-hover:opacity-100 blur transition duration-1000 group-hover:duration-200 animate-tilt"></div>
+        
+        <div class="relative w-48 h-48 md:w-56 md:h-56 bg-brandDark rounded-full p-1 overflow-hidden border border-white/10 shadow-2xl">
+            <img src="img/profile.png" 
+                 alt="Johan David Méndez Hawasly" 
+                 class="w-full h-full object-cover rounded-full transform group-hover:scale-110 transition duration-700 ease-out">
+            
+            <!-- Superposición de brillo al pasar el mouse -->
+            <div class="absolute inset-0 bg-gradient-to-t from-brandGreen/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        </div>
+
+        <!-- Badge flotante de "Disponible" -->
+        <div class="absolute bottom-2 right-4 bg-brandDark/90 backdrop-blur-md border border-white/10 px-3 py-1 rounded-full flex items-center space-x-2 shadow-xl animate-bounce">
+            <span class="flex h-2 w-2 relative">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brandGreen opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-brandGreen"></span>
+            </span>
+            <span class="text-[10px] font-bold text-white uppercase tracking-tighter">Open to work</span>
+        </div>
+    </div>
+</div>
+      <h2 class="text-4xl font-bold mb-4 italic text-white">
+        Bienvenido a mi espacio digital
+      </h2>
+      <p class="text-gray-400 italic text-lg">"Clean code, better life"</p>
+    </section>
+
+    <!-- Sección Sobre Mí -->
+<section class="max-w-5xl mx-auto py-12 border-t border-white/5" id="blog">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+        <!-- Columna de Texto -->
+        <div class="md:col-span-7 space-y-6">
+            <div class="inline-block px-3 py-1 bg-brandGreen/10 border border-brandGreen/20 rounded-full">
+                <span class="text-brandGreen text-xs font-mono font-bold uppercase tracking-wider">Perfil Profesional</span>
+            </div>
+            <h3 class="text-3xl font-bold text-white">Hola, soy Johan David Méndez Hawasly</h3>
+            <p class="text-gray-400 leading-relaxed text-lg">
+                Soy un desarrollador de software junior con sede en Medellín, enfocado en el ecosistema de Java y Spring Boot. Mi camino en la tecnología se define por la curiosidad y la búsqueda constante de la excelencia a través del Clean Code.
+            </p>
+            <p class="text-gray-400 leading-relaxed">
+                Actualmente, combino mi formación académica con el desarrollo de proyectos reales como MontoApp, un gestor de ventas diseñado para optimizar procesos comerciales. Me apasiona resolver problemas complejos y transformar ideas en interfaces modernas y funcionales utilizando Tailwind CSS y JavaScript.
+            </p>
+            <!-- Call to Action rápido -->
+            <div class="flex items-center space-x-6 pt-4">
+                <div class="flex flex-col">
+                    <span class="text-white font-bold text-xl">100%</span>
+                    <span class="text-gray-500 text-xs uppercase tracking-tighter">En aprendizaje</span>
+                </div>
+                <div class="w-[1px] h-10 bg-white/10"></div>
+                <div class="flex flex-col">
+                    <span class="text-white font-bold text-xl">Medellín</span>
+                    <span class="text-gray-500 text-xs uppercase tracking-tighter">Ubicación</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Columna de Detalles de Contacto -->
+        <div class="md:col-span-5">
+            <div class="bg-brandLight/50 border border-white/5 p-8 rounded-3xl relative overflow-hidden group">
+                <div class="relative z-10 space-y-4">
+                    <h4 class="text-white font-semibold mb-6">Información de Contacto</h4>
+                    <div class="flex items-center space-x-4 p-3 bg-brandDark/50 rounded-2xl border border-white/5 group-hover:border-brandGreen/30 transition-all">
+                        <i class="fa-brands fa-whatsapp text-brandGreen text-xl"></i>
+                        <div>
+                            <p class="text-[10px] text-gray-500 uppercase font-bold tracking-widest">Teléfono / WhatsApp</p>
+                            <p class="text-white font-medium text-sm">3507109969</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4 p-3 bg-brandDark/50 rounded-2xl border border-white/5 group-hover:border-brandGreen/30 transition-all">
+                        <i class="fa-solid fa-location-dot text-brandGreen text-xl"></i>
+                        <div>
+                            <p class="text-[10px] text-gray-500 uppercase font-bold tracking-widest">Ubicación</p>
+                            <p class="text-white font-medium text-sm">Medellín, Colombia</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4 p-3 bg-brandDark/50 rounded-2xl border border-white/5 group-hover:border-brandGreen/30 transition-all">
+                        <i class="fa-solid fa-graduation-cap text-brandGreen text-xl"></i>
+                        <div>
+                            <p class="text-[10px] text-gray-500 uppercase font-bold tracking-widest">Enfoque Actual</p>
+                            <p class="text-white font-medium text-sm">Spring Boot</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Decoración de fondo -->
+                <div class="absolute -top-12 -right-12 w-32 h-32 bg-brandGreen/5 blur-3xl rounded-full"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="max-w-5xl mx-auto py-12 border-t border-white/5">
+      <div class="flex items-center space-x-3 mb-10">
+        <i class="fa-solid fa-terminal text-brandGreen"></i>
+        <h3 class="text-xl font-semibold text-white uppercase tracking-wider">
+          Stack Tecnológico
+        </h3>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div
+          class="p-4 bg-brandLight/50 border border-white/5 rounded-xl hover:border-brandGreen/50 transition-all group">
+          <span class="text-xs text-gray-500 font-mono mb-2 block">Lenguaje</span>
+          <h4 class="text-white font-medium group-hover:text-brandGreen">
+            JavaScript
+          </h4>
+          <p class="text-[11px] text-gray-400 mt-1">
+            Desarrollo Frontend Dinámico
+          </p>
+        </div>
+        <div
+          class="p-4 bg-brandLight/50 border border-white/5 rounded-xl hover:border-brandGreen/50 transition-all group">
+          <span class="text-xs text-gray-500 font-mono mb-2 block">Backend</span>
+          <h4 class="text-white font-medium group-hover:text-brandGreen">
+            Java & Spring Boot
+          </h4>
+          <p class="text-[11px] text-gray-400 mt-1">
+            APIs robustas y escalables
+          </p>
+        </div>
+        <div
+          class="p-4 bg-brandLight/50 border border-white/5 rounded-xl hover:border-brandGreen/50 transition-all group">
+          <span class="text-xs text-gray-500 font-mono mb-2 block">Maquetación</span>
+          <h4 class="text-white font-medium group-hover:text-brandGreen">
+            Tailwind CSS
+          </h4>
+          <p class="text-[11px] text-gray-400 mt-1">
+            Estilizado eficiente y responsivo
+          </p>
+        </div>
+        <div
+          class="p-4 bg-brandLight/50 border border-white/5 rounded-xl hover:border-brandGreen/50 transition-all group">
+          <span class="text-xs text-gray-500 font-mono mb-2 block">Estructura</span>
+          <h4 class="text-white font-medium group-hover:text-brandGreen">
+            HTML5 & CSS3
+          </h4>
+          <p class="text-[11px] text-gray-400 mt-1">
+            Semántica y accesibilidad web
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos" class="max-w-5xl mx-auto py-16 border-t border-white/5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <div class="flex items-center space-x-2 mb-2">
+            <span class="w-8 h-[2px] bg-brandGreen"></span>
+            <span class="text-brandGreen font-mono text-xs uppercase tracking-widest">Portfolio</span>
+          </div>
+          <h3 class="text-3xl font-bold text-white">Proyectos Destacados</h3>
+        </div>
+        <p class="text-gray-400 text-sm max-w-md italic">
+          Exponiendo mis habilidades como desarrollador de software junior en
+          constante estudio.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div
+          class="group relative bg-brandLight/30 border border-white/10 rounded-3xl overflow-hidden hover:border-brandGreen/30 transition-all duration-500">
+          <div class="p-8">
+            <div class="flex justify-between items-start mb-6">
+              <div class="p-3 bg-brandGreen/10 rounded-2xl">
+                <i class="fa-solid fa-chart-line text-2xl text-brandGreen"></i>
+              </div>
+              <div class="flex space-x-2">
+                <a href="https://github.com/hawaslycode/comercioApp.git" target="_blank"
+                  class="p-2 bg-white/5 hover:bg-brandGreen/20 rounded-full text-gray-400 hover:text-brandGreen transition-colors"><i
+                    class="fa-brands fa-github text-lg"></i></a>
+                <a href="#"
+                  class="p-2 bg-white/5 hover:bg-brandGreen/20 rounded-full text-gray-400 hover:text-brandGreen transition-colors"><i
+                    class="fa-solid fa-arrow-up-right-from-square text-sm"></i></a>
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-white mb-3 text-white">
+              MontoApp
+            </h4>
+            <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+              Gestor de ventas avanzado diseñado para optimizar el control de
+              ingresos y egresos comerciales.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-white/5 text-gray-300 text-[11px] rounded-full border border-white/5">Spring
+                Boot</span>
+              <span
+                class="px-3 py-1 bg-white/5 text-gray-300 text-[11px] rounded-full border border-white/5">Java</span>
+              <span
+                class="px-3 py-1 bg-white/5 text-gray-300 text-[11px] rounded-full border border-white/5">Tailwind</span>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="group relative bg-brandLight/30 border border-white/10 rounded-3xl overflow-hidden hover:border-brandGreen/30 transition-all duration-500">
+          <div class="p-8">
+            <div class="flex justify-between items-start mb-6">
+              <div class="p-3 bg-brandGreen/10 rounded-2xl">
+                <i class="fa-solid fa-envelope-open-text text-2xl text-brandGreen"></i>
+              </div>
+              <div class="flex space-x-2">
+                <a href="https://github.com/hawaslycode/BewsLetterVIP.git" target="_blank"
+                  class="p-2 bg-white/5 hover:bg-brandGreen/20 rounded-full text-gray-400 hover:text-brandGreen transition-colors"><i
+                    class="fa-brands fa-github text-lg"></i></a>
+                <a href="#"
+                  class="p-2 bg-white/5 hover:bg-brandGreen/20 rounded-full text-gray-400 hover:text-brandGreen transition-colors"><i
+                    class="fa-solid fa-arrow-up-right-from-square text-sm"></i></a>
+              </div>
+            </div>
+            <h4 class="text-2xl font-bold text-white mb-3 text-white">
+              NewsLetter VIP
+            </h4>
+            <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+              Sistema de suscripciones con niveles "Premium" y "Gratis",
+              integrando lógica de filtrado dinámico.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="px-3 py-1 bg-white/5 text-gray-300 text-[11px] rounded-full border border-white/5">JavaScript</span>
+              <span
+                class="px-3 py-1 bg-white/5 text-gray-300 text-[11px] rounded-full border border-white/5">HTML/CSS</span>
+              <span
+                class="px-3 py-1 bg-white/5 text-gray-300 text-[11px] rounded-full border border-white/5">Filtros</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-brandLight/30 border-t border-white/5 pt-16 pb-8 mt-20" id="footer">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
+        <div class="space-y-4">
+          <div class="flex items-center space-x-2">
+            <i class="fa-solid fa-code text-brandGreen text-xl"></i>
+            <div class="flex items-baseline">
+              <span class="text-xl font-bold text-white tracking-tight">Hawasly</span>
+              <span class="ml-1 text-gray-500 font-medium text-xl">Code</span>
+            </div>
+          </div>
+          <p class="text-gray-400 text-sm max-w-xs leading-relaxed">
+            Desarrollador Junior en constante evolución. Transformando ideas
+            en código limpio y eficiente desde Medellín.
+          </p>
+        </div>
+        <div class="flex flex-col md:items-end space-y-6">
+          <h4 class="text-white font-semibold uppercase text-[10px] tracking-[0.2em] opacity-50">
+            Contactame
+          </h4>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://www.tiktok.com/@elhawasly?is_from_webapp=1&sender_device=pc" target="_blank"
+              class="w-11 h-11 flex items-center justify-center bg-brandDark border border-white/5 rounded-xl hover:border-brandGreen/40 hover:text-brandGreen transition-all group"
+              title="TikTok"><i class="fa-brands fa-tiktok text-lg text-gray-400 group-hover:text-brandGreen"></i></a>
+            <a href="https://www.instagram.com/hawaslypc/" target="_blank"
+              class="w-11 h-11 flex items-center justify-center bg-brandDark border border-white/5 rounded-xl hover:border-brandGreen/40 hover:text-brandGreen transition-all group"
+              title="Instagram"><i
+                class="fa-brands fa-instagram text-lg text-gray-400 group-hover:text-brandGreen"></i></a>
+            <a href="https://www.facebook.com/JohanHawasly/" target="_blank"
+              class="w-11 h-11 flex items-center justify-center bg-brandDark border border-white/5 rounded-xl hover:border-brandGreen/40 hover:text-brandGreen transition-all group"
+              title="Facebook"><i
+                class="fa-brands fa-facebook-f text-lg text-gray-400 group-hover:text-brandGreen"></i></a>
+            <a href="https://wa.me/573007440311" target="_blank"
+              class="w-11 h-11 flex items-center justify-center bg-brandDark border border-white/5 rounded-xl hover:border-brandGreen/40 hover:text-brandGreen transition-all group"
+              title="WhatsApp"><i
+                class="fa-brands fa-whatsapp text-lg text-gray-400 group-hover:text-brandGreen"></i></a>
+            <a href="https://www.youtube.com/@hawasly" target="_blank"
+              class="w-11 h-11 flex items-center justify-center bg-brandDark border border-white/5 rounded-xl hover:border-brandGreen/40 hover:text-brandGreen transition-all group"
+              title="YouTube"><i class="fa-brands fa-youtube text-lg text-gray-400 group-hover:text-brandGreen"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-white/5 text-center md:text-left">
+        <p class="text-gray-500 text-[10px] font-mono uppercase tracking-widest">
+          © 2026 Hawasly Code. Medellín, Colombia.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
